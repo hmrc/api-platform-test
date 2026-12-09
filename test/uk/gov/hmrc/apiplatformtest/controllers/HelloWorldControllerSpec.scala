@@ -23,18 +23,18 @@ import scala.concurrent.Future.{failed, successful}
 
 import play.api.http.Status.{OK, UNAUTHORIZED}
 import play.api.libs.json.JsValue
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import play.api.test.{FakeRequest, StubControllerComponentsFactory}
+import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.AffinityGroup.Individual
-import uk.gov.hmrc.auth.core._
-import uk.gov.hmrc.auth.core.retrieve._
+import uk.gov.hmrc.auth.core.retrieve.*
 import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals
-import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals._
+import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals.*
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.util.AsyncHmrcSpec
 
 import uk.gov.hmrc.apiplatformtest.models.Header
-import uk.gov.hmrc.apiplatformtest.models.JsonFormatters._
+import uk.gov.hmrc.apiplatformtest.models.JsonFormatters.given
 
 class HelloWorldControllerSpec extends AsyncHmrcSpec with StubControllerComponentsFactory {
 
@@ -73,7 +73,7 @@ class HelloWorldControllerSpec extends AsyncHmrcSpec with StubControllerComponen
           .authorise(
             *,
             eqTo(allUserDetails and Retrievals.internalId and Retrievals.externalId and Retrievals.applicationId)
-          )(*, *)
+          )(using *, *)
       ).thenReturn(
         successful(new ~(
           new ~(
@@ -99,7 +99,7 @@ class HelloWorldControllerSpec extends AsyncHmrcSpec with StubControllerComponen
         ))
       )
 
-      val result = underTest.handleDave()(FakeRequest().withHeaders(headers: _*))
+      val result = underTest.handleDave()(FakeRequest().withHeaders(headers*))
 
       status(result) shouldBe OK
       val jsonResult: JsValue = contentAsJson(result)
@@ -126,7 +126,7 @@ class HelloWorldControllerSpec extends AsyncHmrcSpec with StubControllerComponen
           .authorise(
             *,
             eqTo(allUserDetails and Retrievals.internalId and Retrievals.externalId and Retrievals.applicationId)
-          )(*, *)
+          )(using *, *)
       ).thenReturn(failed(InvalidBearerToken()))
 
       val result = underTest.handleDave()(FakeRequest())
@@ -145,7 +145,7 @@ class HelloWorldControllerSpec extends AsyncHmrcSpec with StubControllerComponen
       private val retrievedApplicationName = "retrieved-application-name"
       private val retrievedApplicationId   = "retrieved-application-id"
 
-      when(mockAuthConnector.authorise(*, eqTo(authProviderId and credentials and clientId and applicationName and applicationId))(*, *))
+      when(mockAuthConnector.authorise(*, eqTo(authProviderId and credentials and clientId and applicationName and applicationId))(using *, *))
         .thenReturn(successful(
           new ~(
             new ~(new ~(new ~(retrievedAuthProviderId, Some(retrievedCredentials)), Some(retrievedClientId)), Some(retrievedApplicationName)),
@@ -166,7 +166,7 @@ class HelloWorldControllerSpec extends AsyncHmrcSpec with StubControllerComponen
     }
 
     "return 401 if the authorisation fails" in new Setup {
-      when(mockAuthConnector.authorise(*, eqTo(authProviderId and credentials and clientId and applicationName and applicationId))(*, *)).thenReturn(failed(InvalidBearerToken()))
+      when(mockAuthConnector.authorise(*, eqTo(authProviderId and credentials and clientId and applicationName and applicationId))(using *, *)).thenReturn(failed(InvalidBearerToken()))
 
       val result = underTest.handleBruce()(FakeRequest())
 

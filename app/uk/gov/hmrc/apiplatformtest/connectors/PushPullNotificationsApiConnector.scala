@@ -21,13 +21,13 @@ import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
 import play.api.libs.json.{JsValue, Json, OFormat}
+import play.api.libs.ws.JsonBodyWritables
 import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, StringContextOps, UpstreamErrorResponse}
 
 import uk.gov.hmrc.apiplatformtest.connectors.CreateNotificationResponse.formatCreateNotificationResponse
 import uk.gov.hmrc.apiplatformtest.connectors.PushPullNotificationsApiConnector.Config
-import play.api.libs.ws.JsonBodyWritables
 
 @Singleton
 class PushPullNotificationsApiConnector @Inject() (http: HttpClientV2, config: Config)(using ExecutionContext) extends JsonBodyWritables {

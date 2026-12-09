@@ -21,7 +21,7 @@ import java.util.UUID.randomUUID
 
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig
 import org.apache.pekko.stream.Materializer
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach}

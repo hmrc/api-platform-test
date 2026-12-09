@@ -31,26 +31,29 @@ import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 
 import play.api.http.Status.{ACCEPTED, INTERNAL_SERVER_ERROR, OK}
 import play.api.libs.json.JsValue
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import play.api.test.{FakeRequest, StubControllerComponentsFactory}
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.util.AsyncHmrcSpec
 
+import uk.gov.hmrc.apiplatformtest.connectors.PushPullNotificationsApiConnector
 import uk.gov.hmrc.apiplatformtest.services.NotificationsService
 
 class NotificationsControllerSpec extends AsyncHmrcSpec with GuiceOneAppPerSuite with StubControllerComponentsFactory with Eventually {
 
-  implicit val actorSystemTest: ActorSystem = app.actorSystem
-  implicit val mat: Materializer            = app.materializer
+  given actorSystemTest: ActorSystem = app.actorSystem
+  given mat: Materializer            = app.materializer
 
   val boxId: UUID            = randomUUID
   val clientId: String       = randomUUID.toString
   val notificationId: String = randomUUID.toString
 
-  class FakeNotificationsService(cdl: CountDownLatch)(override implicit val ec: ExecutionContext) extends NotificationsService(null)(ec) {
-    override def getBox(clientId: String)(implicit hc: HeaderCarrier): Future[UUID] = successful(boxId)
+  val mockPushPullNotificationsApiConnector = mock[PushPullNotificationsApiConnector]
 
-    override def saveNotification(boxId: UUID, payload: JsValue)(implicit hc: HeaderCarrier): Future[String] = {
+  class FakeNotificationsService(cdl: CountDownLatch)(using ec: ExecutionContext) extends NotificationsService(mockPushPullNotificationsApiConnector) {
+    override def getBox(clientId: String)(using hc: HeaderCarrier): Future[UUID] = successful(boxId)
+
+    override def saveNotification(boxId: UUID, payload: JsValue)(using hc: HeaderCarrier): Future[String] = {
       cdl.countDown()
       successful(notificationId)
     }

@@ -29,9 +29,9 @@ trait AuthTestSupport extends MockitoSugar with ArgumentMatchersSugar {
   // TODO add predicate for privileged user authProviders
 
   def withAuthorizedUser(): Unit =
-    when(mockAuthConnector.authorise[Unit](*, *)(*, *)).thenReturn(successful(()))
+    when(mockAuthConnector.authorise[Unit](*, *)(using *, *)).thenReturn(successful(()))
 
   def withUnauthorizedUser(error: Throwable): Unit =
-    when(mockAuthConnector.authorise(*, *)(*, *)).thenReturn(failed(error))
+    when(mockAuthConnector.authorise(*, *)(using *, *)).thenReturn(failed(error))
 
 }

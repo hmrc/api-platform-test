@@ -41,8 +41,7 @@ class NotificationsController @Inject() (
     parsers: PlayBodyParsers,
     actorSystem: ActorSystem,
     notificationsService: NotificationsService
-  )(
-    using ExecutionContext
+  )(using ExecutionContext
   ) extends BackendController(cc) with ApplicationLogger {
 
   def triggerNotification(): Action[String] = {

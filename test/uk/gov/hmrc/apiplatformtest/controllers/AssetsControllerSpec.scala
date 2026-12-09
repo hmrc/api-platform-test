@@ -19,7 +19,7 @@ package uk.gov.hmrc.apiplatformtest.controllers
 import java.time.Instant
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future.successful
-import scala.concurrent.duration._
+import scala.concurrent.duration.*
 
 import controllers.Assets
 import org.apache.pekko.actor.ActorSystem

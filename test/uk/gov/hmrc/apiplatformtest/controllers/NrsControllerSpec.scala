@@ -23,13 +23,13 @@ import play.api.http.ContentTypes.TEXT
 import play.api.http.HeaderNames.CONTENT_TYPE
 import play.api.http.Status.OK
 import play.api.libs.json.Json
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import play.api.test.{FakeRequest, StubControllerComponentsFactory, StubPlayBodyParsersFactory}
 import uk.gov.hmrc.util.AsyncHmrcSpec
 
 class NrsControllerSpec extends AsyncHmrcSpec with StubControllerComponentsFactory with StubPlayBodyParsersFactory {
 
-  implicit private val mat: Materializer = NoMaterializer
+  given mat: Materializer = NoMaterializer
 
   private val controller = new NrsController(stubControllerComponents(), stubPlayBodyParsers)
 

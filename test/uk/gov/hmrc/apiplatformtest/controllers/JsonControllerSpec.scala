@@ -23,15 +23,15 @@ import play.api.http.ContentTypes.JSON
 import play.api.http.HeaderNames.{ACCEPT, CONTENT_TYPE}
 import play.api.libs.json.Json
 import play.api.libs.json.Json.parse
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import play.api.test.{FakeRequest, StubBodyParserFactory, StubControllerComponentsFactory}
 import uk.gov.hmrc.util.AsyncHmrcSpec
 
 class JsonControllerSpec extends AsyncHmrcSpec with StubControllerComponentsFactory with StubBodyParserFactory {
 
   trait Setup {
-    implicit val mat: Materializer = NoMaterializer
-    val underTest                  = new JsonController(stubControllerComponents(), stubPlayBodyParsers)
+    given mat: Materializer = NoMaterializer
+    val underTest           = new JsonController(stubControllerComponents(), stubPlayBodyParsers)
   }
 
   private val payload = """{"firstName":"Alvise","surname":"Fransescoli","dateOfBirth":"04-01-1731"}"""

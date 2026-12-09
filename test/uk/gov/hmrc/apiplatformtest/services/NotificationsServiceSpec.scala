@@ -31,11 +31,11 @@ import uk.gov.hmrc.apiplatformtest.connectors.PushPullNotificationsApiConnector
 class NotificationsServiceSpec extends AsyncHmrcSpec {
 
   trait Setup {
-    implicit val hc: HeaderCarrier = HeaderCarrier()
-    val boxId: UUID                = randomUUID
-    val clientId: String           = randomUUID.toString
-    val payload: JsValue           = parse("""{"message": "new notification"}""")
-    val notificationId: String     = randomUUID.toString
+    given hc: HeaderCarrier    = HeaderCarrier()
+    val boxId: UUID            = randomUUID
+    val clientId: String       = randomUUID.toString
+    val payload: JsValue       = parse("""{"message": "new notification"}""")
+    val notificationId: String = randomUUID.toString
 
     val mockPushPullNotificationsApiConnector: PushPullNotificationsApiConnector = mock[PushPullNotificationsApiConnector]
     val underTest                                                                = new NotificationsService(mockPushPullNotificationsApiConnector)
@@ -43,15 +43,15 @@ class NotificationsServiceSpec extends AsyncHmrcSpec {
 
   "saveNotification" should {
     "save notification using the notifications connector" in new Setup {
-      when(mockPushPullNotificationsApiConnector.saveNotification(*, *)(*)).thenReturn(Future.successful(notificationId))
+      when(mockPushPullNotificationsApiConnector.saveNotification(*, *)(using *)).thenReturn(Future.successful(notificationId))
 
       await(underTest.saveNotification(boxId, payload))
 
-      verify(mockPushPullNotificationsApiConnector).saveNotification(eqTo(boxId), eqTo(payload))(*)
+      verify(mockPushPullNotificationsApiConnector).saveNotification(eqTo(boxId), eqTo(payload))(using *)
     }
 
     "return the notification ID" in new Setup {
-      when(mockPushPullNotificationsApiConnector.saveNotification(*, *)(*)).thenReturn(Future.successful(notificationId))
+      when(mockPushPullNotificationsApiConnector.saveNotification(*, *)(using *)).thenReturn(Future.successful(notificationId))
 
       val result: String = await(underTest.saveNotification(boxId, payload))
 
@@ -61,7 +61,7 @@ class NotificationsServiceSpec extends AsyncHmrcSpec {
 
   "getBox" should {
     "return the box ID" in new Setup {
-      when(mockPushPullNotificationsApiConnector.getBoxId(*)(*)).thenReturn(Future.successful(boxId))
+      when(mockPushPullNotificationsApiConnector.getBoxId(*)(using *)).thenReturn(Future.successful(boxId))
 
       val result: UUID = await(underTest.getBox(clientId))
 
