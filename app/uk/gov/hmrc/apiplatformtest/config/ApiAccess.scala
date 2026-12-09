@@ -28,5 +28,5 @@ object ApiAccess {
     whitelistedApplicationIds = config.flatMap(_.getOptional[Seq[String]](s"version-$version.whitelistedApplicationIds")).orElse(Some(Seq.empty))
   )
 
-  implicit val apiAccessFmt: OFormat[ApiAccess] = Json.format[ApiAccess]
+  given apiAccessFmt: OFormat[ApiAccess] = Json.format[ApiAccess]
 }

@@ -20,10 +20,9 @@ import javax.inject.{Inject, Singleton}
 import scala.concurrent.duration.{Duration, FiniteDuration}
 
 import play.api.{Configuration, Environment, Mode}
-import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
 @Singleton
-class AppContext @Inject() (runModeConfiguration: Configuration, environment: Environment, servicesConfig: ServicesConfig) {
+class AppContext @Inject() (runModeConfiguration: Configuration, environment: Environment) {
   def mode: Mode                       = environment.mode
   lazy val appName                     = runModeConfiguration.getOptional[String]("appName").getOrElse(throw new RuntimeException("appName is not configured"))
   lazy val appUrl                      = runModeConfiguration.getOptional[String]("appUrl").getOrElse(throw new RuntimeException("appUrl is not configured"))

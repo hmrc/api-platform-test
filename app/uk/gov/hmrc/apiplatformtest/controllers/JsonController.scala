@@ -17,10 +17,10 @@
 package uk.gov.hmrc.apiplatformtest.controllers
 
 import javax.inject.{Inject, Singleton}
-import scala.concurrent.Future._
+import scala.concurrent.Future.successful
 
-import play.api.libs.json._
-import play.api.mvc._
+import play.api.libs.json.*
+import play.api.mvc.* 
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
 @Singleton

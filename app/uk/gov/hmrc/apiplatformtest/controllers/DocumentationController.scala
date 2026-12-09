@@ -20,7 +20,7 @@ import javax.inject.{Inject, Singleton}
 
 import controllers.Assets
 
-import play.api.http.{ContentTypes, HeaderNames, HttpErrorHandler}
+import play.api.http.{ContentTypes, HeaderNames}
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
@@ -30,7 +30,6 @@ import uk.gov.hmrc.apiplatformtest.views.txt
 @Singleton
 class DocumentationController @Inject() (
     assets: Assets,
-    httpErrorHandler: HttpErrorHandler,
     appContext: AppContext,
     cc: ControllerComponents
   ) extends BackendController(cc) {
