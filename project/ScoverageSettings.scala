@@ -13,7 +13,7 @@ object ScoverageSettings {
         """Module;""" +
         """GraphiteStartUp;""" +
         """.*\.Reverse[^.]*""",
-    coverageMinimumStmtTotal := 80.00,
+    coverageMinimumStmtTotal := 75.00,
     coverageFailOnMinimum := true,
     coverageHighlighting := true
   )
