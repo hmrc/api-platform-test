@@ -33,7 +33,7 @@ import uk.gov.hmrc.apiplatformtest.models.PrivilegedAccessAnswer
 class PrivilegedApiController @Inject() (
     override val authConnector: AuthConnector,
     cc: ControllerComponents
-  )(implicit val ec: ExecutionContext
+  )(using ExecutionContext
   ) extends BackendController(cc)
     with AuthorisedFunctions {
 

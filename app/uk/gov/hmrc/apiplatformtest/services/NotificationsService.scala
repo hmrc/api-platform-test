@@ -26,13 +26,13 @@ import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.apiplatformtest.connectors.PushPullNotificationsApiConnector
 
 @Singleton
-class NotificationsService @Inject() (pushPullNotificationsApiConnector: PushPullNotificationsApiConnector)(implicit val ec: ExecutionContext) {
+class NotificationsService @Inject() (pushPullNotificationsApiConnector: PushPullNotificationsApiConnector)(using ExecutionContext) {
 
-  def saveNotification(boxId: UUID, payload: JsValue)(implicit hc: HeaderCarrier): Future[String] = {
+  def saveNotification(boxId: UUID, payload: JsValue)(using HeaderCarrier): Future[String] = {
     pushPullNotificationsApiConnector.saveNotification(boxId, payload)
   }
 
-  def getBox(clientId: String)(implicit hc: HeaderCarrier): Future[UUID] = {
+  def getBox(clientId: String)(using HeaderCarrier): Future[UUID] = {
     pushPullNotificationsApiConnector.getBoxId(clientId)
   }
 }

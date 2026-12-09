@@ -32,7 +32,7 @@ import uk.gov.hmrc.apiplatformtest.models.JsonFormatters.given
 import uk.gov.hmrc.apiplatformtest.utils.ApplicationLogger
 
 @Singleton
-class HelloController @Inject() (override val authConnector: AuthConnector, cc: ControllerComponents)(implicit val ec: ExecutionContext)
+class HelloController @Inject() (override val authConnector: AuthConnector, cc: ControllerComponents)(using ExecutionContext)
     extends BackendController(cc) with AuthorisedFunctions with ApplicationLogger {
 
   def handle: Action[AnyContent] = Action.async { request =>

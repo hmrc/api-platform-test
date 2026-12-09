@@ -30,11 +30,11 @@ import uk.gov.hmrc.apiplatformtest.connectors.PushPullNotificationsApiConnector.
 import play.api.libs.ws.JsonBodyWritables
 
 @Singleton
-class PushPullNotificationsApiConnector @Inject() (http: HttpClientV2, config: Config)(implicit ec: ExecutionContext) extends JsonBodyWritables {
+class PushPullNotificationsApiConnector @Inject() (http: HttpClientV2, config: Config)(using ExecutionContext) extends JsonBodyWritables {
 
   lazy val serviceBaseUrl: String = config.baseUrl
 
-  def saveNotification(boxId: UUID, payload: JsValue)(implicit hc: HeaderCarrier): Future[String] = {
+  def saveNotification(boxId: UUID, payload: JsValue)(using HeaderCarrier): Future[String] = {
     http
       .post(url"$serviceBaseUrl/box/$boxId/notifications")
       .withBody(payload)
@@ -42,7 +42,7 @@ class PushPullNotificationsApiConnector @Inject() (http: HttpClientV2, config: C
       .map(_.notificationId)
   }
 
-  def getBoxId(clientId: String)(implicit hc: HeaderCarrier): Future[UUID] = {
+  def getBoxId(clientId: String)(using HeaderCarrier): Future[UUID] = {
     val encodedBoxName = "test/api-platform-test##1.0##callbackUrl" // If inlined, the # symbols will be incorrectly URL-encoded to %23
     http
       .get(url"$serviceBaseUrl/box?boxName=$encodedBoxName&clientId=$clientId")
