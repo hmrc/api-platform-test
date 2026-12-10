@@ -24,13 +24,13 @@ import org.apache.pekko.stream.testkit.NoMaterializer
 import play.api.http.ContentTypes.XML
 import play.api.http.HeaderNames.{ACCEPT, CONTENT_TYPE}
 import play.api.http.Status.{OK, UNSUPPORTED_MEDIA_TYPE}
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import play.api.test.{FakeRequest, StubControllerComponentsFactory, StubPlayBodyParsersFactory}
 import uk.gov.hmrc.util.AsyncHmrcSpec
 
 class XmlControllerSpec extends AsyncHmrcSpec with StubControllerComponentsFactory with StubPlayBodyParsersFactory {
 
-  implicit val mat: Materializer = NoMaterializer
+  given mat: Materializer = NoMaterializer
 
   trait Setup {
     val underTest = new XmlController(stubControllerComponents(), stubPlayBodyParsers)

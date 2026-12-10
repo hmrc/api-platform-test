@@ -17,23 +17,23 @@
 package uk.gov.hmrc.apiplatformtest.models
 
 import play.api.libs.json.{Json, OFormat, Writes}
-import uk.gov.hmrc.auth.core.retrieve._
+import uk.gov.hmrc.auth.core.retrieve.*
 
 object JsonFormatters {
 
-  implicit val formatDummyAnswer: OFormat[DummyAnswer]                       = Json.format[DummyAnswer]
-  implicit val formatNoFraudAnswer: OFormat[NoFraudAnswer]                   = Json.format[NoFraudAnswer]
-  implicit val formatPrivilegedAccessAnswer: OFormat[PrivilegedAccessAnswer] = Json.format[PrivilegedAccessAnswer]
-  implicit val formatName: OFormat[Name]                                     = Json.format[Name]
-  implicit val formatCredentials: OFormat[Credentials]                       = Json.format[Credentials]
-  implicit val formatAgentInformation: OFormat[AgentInformation]             = Json.format[AgentInformation]
-  implicit val formatHeader: OFormat[Header]                                 = Json.format[Header]
+  given formatDummyAnswer: OFormat[DummyAnswer]                       = Json.format[DummyAnswer]
+  given formatNoFraudAnswer: OFormat[NoFraudAnswer]                   = Json.format[NoFraudAnswer]
+  given formatPrivilegedAccessAnswer: OFormat[PrivilegedAccessAnswer] = Json.format[PrivilegedAccessAnswer]
+  given formatName: OFormat[Name]                                     = Json.format[Name]
+  given formatCredentials: OFormat[Credentials]                       = Json.format[Credentials]
+  given formatAgentInformation: OFormat[AgentInformation]             = Json.format[AgentInformation]
+  given formatHeader: OFormat[Header]                                 = Json.format[Header]
 
-  implicit val formatGGCredId: OFormat[GGCredId]                       = Json.format[GGCredId]
-  implicit val formatPAClientId: OFormat[PAClientId]                   = Json.format[PAClientId]
-  implicit val formatStandardApplication: OFormat[StandardApplication] = Json.format[StandardApplication]
+  given formatGGCredId: OFormat[GGCredId]                       = Json.format[GGCredId]
+  given formatPAClientId: OFormat[PAClientId]                   = Json.format[PAClientId]
+  given formatStandardApplication: OFormat[StandardApplication] = Json.format[StandardApplication]
 
-  implicit val writeLegacyCredentials: Writes[LegacyCredentials] = Writes[LegacyCredentials] {
+  given writeLegacyCredentials: Writes[LegacyCredentials] = Writes[LegacyCredentials] {
     case value: GGCredId            => Json.toJson(value)
     case value: PAClientId          => Json.toJson(value)
     case OneTimeLogin               => Json.toJson("")

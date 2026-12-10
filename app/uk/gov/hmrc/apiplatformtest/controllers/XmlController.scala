@@ -20,7 +20,7 @@ import javax.inject.{Inject, Singleton}
 import scala.concurrent.Future.successful
 import scala.xml.NodeSeq
 
-import play.api.mvc._
+import play.api.mvc.*
 
 @Singleton
 class XmlController @Inject() (cc: ControllerComponents, parsers: PlayBodyParsers) extends CommonController(cc) {

@@ -19,6 +19,5 @@ package uk.gov.hmrc.apiplatformtest
 import play.api.libs.json.{Json, Writes}
 
 package object controllers {
-
-  implicit val errorScenarioWrites: Writes[ErrorResponse] = (e: ErrorResponse) => Json.obj("code" -> e.errorCode, "message" -> e.message)
+  given errorScenarioWrites: Writes[ErrorResponse] = (e: ErrorResponse) => Json.obj("code" -> e.errorCode, "message" -> e.message)
 }

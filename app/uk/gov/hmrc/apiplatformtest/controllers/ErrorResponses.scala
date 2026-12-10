@@ -16,23 +16,17 @@
 
 package uk.gov.hmrc.apiplatformtest.controllers
 
-import play.api.http.Status._
+import play.api.http.Status.*
 import play.api.libs.json.OFormat
 
 sealed abstract class ErrorResponse(val httpStatusCode: Int, val errorCode: String, val message: String)
 
-case object ErrorSaUtrInvalid        extends ErrorResponse(BAD_REQUEST, "SA_UTR_INVALID", "The provided SA UTR is invalid")
-case object ErrorTaxYearInvalid      extends ErrorResponse(BAD_REQUEST, "TAX_YEAR_INVALID", "The provided Tax Year is invalid")
-case object ErrorUnauthorized        extends ErrorResponse(UNAUTHORIZED, "UNAUTHORIZED", "Bearer token is missing or not authorized")
-case object ErrorNotFound            extends ErrorResponse(NOT_FOUND, "NOT_FOUND", "Resource was not found")
-case object ErrorGenericBadRequest   extends ErrorResponse(BAD_REQUEST, "BAD_REQUEST", "Bad Request")
 case object ErrorAcceptHeaderInvalid extends ErrorResponse(NOT_ACCEPTABLE, "ACCEPT_HEADER_INVALID", "The accept header is missing or invalid")
 case object ErrorInternalServerError extends ErrorResponse(INTERNAL_SERVER_ERROR, "INTERNAL_SERVER_ERROR", "Internal server error")
-case object ErrorGatewayTimeout      extends ErrorResponse(GATEWAY_TIMEOUT, "GATEWAY_TIMEOUT", "The request has timed out")
 
 object ErrorResponse {
   import play.api.libs.json.Json
 
-  implicit val errorAcceptHeaderInvalid: OFormat[ErrorAcceptHeaderInvalid.type]       = Json.format[ErrorAcceptHeaderInvalid.type]
-  implicit val errorInternalServerErrorFormat: OFormat[ErrorInternalServerError.type] = Json.format[ErrorInternalServerError.type]
+  given errorAcceptHeaderInvalid: OFormat[ErrorAcceptHeaderInvalid.type]       = Json.format[ErrorAcceptHeaderInvalid.type]
+  given errorInternalServerErrorFormat: OFormat[ErrorInternalServerError.type] = Json.format[ErrorInternalServerError.type]
 }

@@ -15,6 +15,6 @@ object AppDependencies {
 
   private lazy val test = Seq(
     "uk.gov.hmrc"                   %% "bootstrap-test-play-30"           % bootstrapVersion,
-    "org.mockito"                   %% "mockito-scala-scalatest"          % "1.17.29"
+    "org.mockito"                   %% "mockito-scala-scalatest"          % "2.2.1"
   ).map (_ % "test")
 }

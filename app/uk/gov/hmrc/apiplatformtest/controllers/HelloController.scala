@@ -22,17 +22,17 @@ import scala.concurrent.Future.successful
 
 import play.api.libs.json.Json
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
-import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals._
+import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals.*
 import uk.gov.hmrc.auth.core.retrieve.~
 import uk.gov.hmrc.auth.core.{AuthConnector, AuthorisationException, AuthorisedFunctions}
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
 import uk.gov.hmrc.apiplatformtest.models.Header
-import uk.gov.hmrc.apiplatformtest.models.JsonFormatters._
+import uk.gov.hmrc.apiplatformtest.models.JsonFormatters.given
 import uk.gov.hmrc.apiplatformtest.utils.ApplicationLogger
 
 @Singleton
-class HelloController @Inject() (override val authConnector: AuthConnector, cc: ControllerComponents)(implicit val ec: ExecutionContext)
+class HelloController @Inject() (override val authConnector: AuthConnector, cc: ControllerComponents)(using ExecutionContext)
     extends BackendController(cc) with AuthorisedFunctions with ApplicationLogger {
 
   def handle: Action[AnyContent] = Action.async { request =>

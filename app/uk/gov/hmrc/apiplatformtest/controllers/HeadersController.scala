@@ -19,18 +19,18 @@ package uk.gov.hmrc.apiplatformtest.controllers
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.Future
 
-import play.api.libs.json._
+import play.api.libs.json.*
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
 
-import uk.gov.hmrc.apiplatformtest.controllers.HeadersControllerDomain._
+import uk.gov.hmrc.apiplatformtest.controllers.HeadersControllerDomain.*
 
 object HeadersControllerDomain {
   case class IdField(name: String, value: String)
   case class Payload(request: IdField, client: IdField)
 
-  implicit val idFieldJF: OFormat[IdField] = Json.format[IdField]
-  implicit val payloadJF: OFormat[Payload] = Json.format[Payload]
+  given idFieldJF: OFormat[IdField] = Json.format[IdField]
+  given payloadJF: OFormat[Payload] = Json.format[Payload]
 }
 
 @Singleton
@@ -54,7 +54,7 @@ class HeadersController @Inject() (cc: ControllerComponents) extends BackendCont
     val response  = Payload(IdField(requestId._1, requestId._2), IdField(clientId._1, clientId._2))
 
     Future.successful(Ok(Json.toJson(response))
-      .withHeaders(request.headers.headers.filter(p => headersWeWant(p._1)): _*))
+      .withHeaders(request.headers.headers.filter(p => headersWeWant(p._1))*))
   }
 
   def handleWithParam(param: String): Action[AnyContent] = Action.async {
